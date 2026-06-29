@@ -3,27 +3,39 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "hermes-studio"
-version = "0.1.0"
-description = "A creative surface for Hermes Agent — canvas, timeline, and multi-modal tools."
+name = "hermes-studio-ops"
+version = "0.2.0"
+description = "Agents that earn, spend, and run real operations. NVIDIA x Stripe x Nous Research Business Hackathon entry."
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "Kubo100x" }]
 requires-python = ">=3.10"
+keywords = ["hermes", "agent", "nvidia", "stripe", "hackathon", "ai", "automation"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
 dependencies = [
-  "fastapi>=0.110",
+    "fastapi>=0.110",
 ]
 
 [project.optional-dependencies]
 image = ["fal-client>=0.4"]
 all = ["fal-client>=0.4"]
 dev = [
-  "pytest>=8",
-  "httpx>=0.27",
+    "pytest>=8",
+    "httpx>=0.27",
 ]
 
+[project.urls]
+Repository = "https://github.com/Kubo-cmd/hermes-studio-ops"
+"Bug Tracker" = "https://github.com/Kubo-cmd/hermes-studio-ops/issues"
+
 [project.entry-points."hermes_agent.plugins"]
-hermes-studio = "hermes_studio"
+hermes-studio-ops = "hermes_studio"
 
 [tool.setuptools.packages.find]
 include = ["hermes_studio*"]

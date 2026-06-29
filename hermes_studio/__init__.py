@@ -103,26 +103,31 @@ def register(ctx) -> None:
     # ----- Tools (Creator + Timeline) -----
     ctx.register_tool(
         name="studio_render_image",
+        toolset="hermes_studio",
         schema=STUDIO_RENDER_IMAGE_SCHEMA,
         handler=lambda args, **kw: creator.render_image(args, **kw),
     )
     ctx.register_tool(
         name="studio_render_3d",
+        toolset="hermes_studio",
         schema=STUDIO_RENDER_3D_SCHEMA,
         handler=lambda args, **kw: creator.render_3d(args, **kw),
     )
     ctx.register_tool(
         name="studio_render_video",
+        toolset="hermes_studio",
         schema=STUDIO_RENDER_VIDEO_SCHEMA,
         handler=lambda args, **kw: creator.render_video(args, **kw),
     )
     ctx.register_tool(
         name="studio_render_audio",
+        toolset="hermes_studio",
         schema=STUDIO_RENDER_AUDIO_SCHEMA,
         handler=lambda args, **kw: creator.render_audio(args, **kw),
     )
     ctx.register_tool(
         name="studio_timeline_fork",
+        toolset="hermes_studio",
         schema=STUDIO_TIMELINE_FORK_SCHEMA,
         handler=lambda args, **kw: keeper.fork(args, **kw),
     )
@@ -130,11 +135,13 @@ def register(ctx) -> None:
     # ----- Tools (NVIDIA Influencer) -----
     ctx.register_tool(
         name="studio_nvidia_infer",
+        toolset="hermes_studio",
         schema=STUDIO_NVIDIA_INFER_SCHEMA,
         handler=lambda args, **kw: influencer.infer(args, **kw),
     )
     ctx.register_tool(
         name="studio_nvidia_route",
+        toolset="hermes_studio",
         schema=STUDIO_NVIDIA_ROUTE_SCHEMA,
         handler=lambda args, **kw: influencer.routing_advice(args.get("task_description", "")),
     )
@@ -142,16 +149,19 @@ def register(ctx) -> None:
     # ----- Tools (Stripe Spender) -----
     ctx.register_tool(
         name="studio_provision_payment",
+        toolset="hermes_studio",
         schema=STUDIO_PROVISION_PAYMENT_SCHEMA,
         handler=lambda args, **kw: spender.provision_payment(args, **kw),
     )
     ctx.register_tool(
         name="studio_check_balance",
+        toolset="hermes_studio",
         schema=STUDIO_CHECK_BALANCE_SCHEMA,
         handler=lambda args, **kw: spender.check_balance(args, **kw),
     )
     ctx.register_tool(
         name="studio_spending_report",
+        toolset="hermes_studio",
         schema=STUDIO_SPENDING_REPORT_SCHEMA,
         handler=lambda args, **kw: spender.spending_report(args, **kw),
     )
@@ -159,11 +169,13 @@ def register(ctx) -> None:
     # ----- Tools (Operator) -----
     ctx.register_tool(
         name="studio_run_workflow",
+        toolset="hermes_studio",
         schema=STUDIO_RUN_WORKFLOW_SCHEMA,
         handler=lambda args, **kw: operator.run_workflow(args, **kw),
     )
     ctx.register_tool(
         name="studio_list_workflows",
+        toolset="hermes_studio",
         schema=STUDIO_LIST_WORKFLOWS_SCHEMA,
         handler=lambda args, **kw: operator.list_workflows(args, **kw),
     )
