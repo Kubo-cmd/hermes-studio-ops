@@ -1,0 +1,58 @@
+name: hermes-studio-ops
+version: 0.2.0
+description: >
+  Agents that earn, spend, and run real operations. A NVIDIA x Stripe x Nous
+  Research Business Hackathon entry. Extends hermes-studio with NVIDIA Nemotron
+  reasoning (Influencer), Stripe Link payments (Spender), and end-to-end
+  business workflow orchestration (Operator).
+author: Kubo100x
+license: MIT
+
+provides_tools:
+  # Original hermes-studio tools
+  - studio_render_image
+  - studio_render_3d
+  - studio_render_video
+  - studio_render_audio
+  - studio_timeline_fork
+  # NVIDIA Influencer
+  - studio_nvidia_infer
+  - studio_nvidia_route
+  # Stripe Spender
+  - studio_provision_payment
+  - studio_check_balance
+  - studio_spending_report
+  # Operator
+  - studio_run_workflow
+  - studio_list_workflows
+
+provides_hooks:
+  - pre_llm_call
+  - post_tool_call
+  - on_session_start
+  - on_session_end
+
+# FastAPI routes registered at /api/plugins/hermes-studio-ops/*
+api: hermes_studio.api:router
+
+# Dashboard tab config
+dashboard:
+  manifest: dashboard/manifest.json
+
+requires_env:
+  - name: STUDIO_MEDIA_DIR
+    description: Where rendered media is written. Defaults to ~/.hermes/studio/media.
+    secret: false
+  # Optional — only required if the bundled archetypes are enabled.
+  - name: FAL_KEY
+    description: FAL.ai key for image generation via Flux. Optional.
+    url: https://fal.ai/
+    secret: true
+  - name: TRIPO3D_API_KEY
+    description: Tripo3D key for text-to-3D. Optional.
+    url: https://platform.tripo3d.ai/
+    secret: true
+  - name: NVIDIA_API_KEY
+    description: NVIDIA NIM key for Nemotron inference. Optional (plugin works without it).
+    url: https://build.nvidia.com/
+    secret: true
