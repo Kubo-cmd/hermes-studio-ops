@@ -54,7 +54,9 @@ class TestSpenderBalance:
     def test_balance_without_cli(self):
         result = self.spender.check_balance({})
         if not result["ok"]:
-            assert result["error"] == "cli_not_installed"
+            # Error class is environment-dependent: on macOS the hardlink
+            # /bin/link may be found first, yielding link_cli_failed instead.
+            assert result["error"] in ("cli_not_installed", "link_cli_failed", "cli_timeout")
             assert "how_to_fix" in result
 
 

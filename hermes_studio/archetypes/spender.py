@@ -17,13 +17,23 @@ import logging
 import os
 import shutil
 import subprocess
+from pathlib import Path
 from typing import Any
 
 log = logging.getLogger("hermes_studio.spender")
 
 
 def _link_cli_available() -> bool:
-    return shutil.which("link") is not None
+    """True only when the Stripe Link CLI is present.
+
+    macOS ships a hardlink tool at /bin/link that shadows the Stripe CLI
+    name, so a bare which("link") hit is not sufficient evidence.
+    """
+    path = shutil.which("link")
+    if path is None:
+        return False
+    resolved = str(Path(path).resolve())
+    return resolved not in ("/bin/link", "/usr/bin/link")
 
 
 class Spender:
@@ -37,21 +47,20 @@ class Spender:
 
     def provision_payment(self, args: dict, **kwargs) -> dict:
         """Provision a one-time-use payment credential via Stripe Link."""
-        if not _link_cli_available():
-            return {
-                "ok": False,
-                "tool": "studio_provision_payment",
-                "error": "cli_not_installed",
-                "how_to_fix": (
-                    "Install Stripe Link CLI: npm install -g @stripe/link-cli "
-                    "Then run: link auth login"
-                ),
-            }
-
         amount_usd = args.get("amount_usd", 50)
         description = args.get("description", "Agent service payment")
         merchant = args.get("merchant", "any")
 
+        # Validate input before touching the CLI so rejection reasons are
+        # deterministic regardless of whether the CLI is installed.
+        if not isinstance(amount_usd, (int, float)) or amount_usd <= 0:
+            return {
+                "ok": False,
+                "tool": "studio_provision_payment",
+                "error": "invalid_amount",
+                "detail": "amount_usd must be a positive number",
+                "requested": amount_usd,
+            }
         if amount_usd > 500:
             return {
                 "ok": False,
