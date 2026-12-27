@@ -8,7 +8,7 @@ version = "0.2.0"
 description = "Agents that earn, spend, and run real operations. NVIDIA x Stripe x Nous Research Business Hackathon entry."
 readme = "README.md"
 license = { text = "MIT" }
-authors = [{ name = "Kubo100x" }]
+authors = [{ name = "kubo" }]
 requires-python = ">=3.10"
 keywords = ["hermes", "agent", "nvidia", "stripe", "hackathon", "ai", "automation"]
 classifiers = [
