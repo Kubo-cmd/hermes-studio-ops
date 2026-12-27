@@ -5,7 +5,7 @@ description: >
   Research Business Hackathon entry. Extends hermes-studio with NVIDIA Nemotron
   reasoning (Influencer), Stripe Link payments (Spender), and end-to-end
   business workflow orchestration (Operator).
-author: Kubo100x
+author: kubo
 license: MIT
 
 provides_tools:
